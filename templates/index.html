@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+</head>
+<body>
+    <div>
+        <h1>Weather App</h1>
+        <form action="/" method="POST">
+            <input type="text" name="q" placeholder="Enter city (e.g. Mumbai)">
+            <button type="submit">Get Weather</button>
+        </form>
+    </div>
+    <div class="weather-card">
+        <h1>Weather in {{ data.name }}, {{ data.sys.country }}</h1>
+        
+        <img src="http://openweathermap.org/img/wn/{{ data.weather[0].icon }}@2x.png" alt="icon">
+        
+        <div class="temp">{{ data.main.temp }}°C</div>
+        <p>Feels like: {{ data.main.feels_like }}°C</p>
+        <p>Condition: <strong>{{ data.weather[0].description }}</strong></p>
+        
+        <hr>
+        <p>Humidity: {{ data.main.humidity }}% | Pressure: {{ data.main.pressure }} hPa</p>
+    </div>
+
+</body>
+</html>
